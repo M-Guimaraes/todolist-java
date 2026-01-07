@@ -32,4 +32,12 @@ public class TaskModel {
     private LocalDateTime createdAt;
 
     private UUID userId;
+
+    public void setTitle(String title) throws Exception {
+        if (title.length() > 50) {
+            throw new Exception("O campo title não pode ter mais de 50 caracteres.");
+        }
+
+        this.title = title;
+    }
 }
